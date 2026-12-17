@@ -163,13 +163,21 @@ MUST NOT turn Desk into an SEO article farm. MUST NOT turn Resources into produc
 6. Product Hub Resource update?
 7. Product page or App Store copy?
 
-For **Print Manager**, Desk articles live in `orstrax-desk/content/import/hub/print-manager/`. Changing app UX without updating those articles (and bumping `SEED_VERSION` with a migration that upserts them) leaves Help empty or stale for existing installs.
+**STANDARD:** Orstrax Desk is the content system for Help articles and changelogs. Routine documentation updates MUST use the Desk API (`npm run desk:content` in the Desk repo, with `DESK_API_KEY` for that product's help center). MUST NOT edit, commit, or deploy the Orstrax Desk repository solely to update help articles, changelogs, release notes, or other managed content.
 
-**VERIFIED Orderflow Help path:** Desk repo `content/import/hub/orders/`.  
-**VERIFIED Print Manager Help path:** Desk repo `content/import/hub/print-manager/`.  
-Production republish requires bumping `SEED_VERSION` in `orstrax-desk/src/lib/store/firestore.ts`.
+Agents MUST:
 
-**VERIFIED Help URLs:** Orderflow `https://desk.orstrax.io/orderflow`; Desk product `https://desk.orstrax.io/help`; Print Manager `https://desk.orstrax.io/print-manager`.
+1. Search for an existing article before creating one.
+2. Update it through the API.
+3. Confirm `whoami` is the correct help center and the command succeeded.
+4. Report which article or release changed.
+5. Leave the Desk repository unchanged.
+
+If `DESK_API_KEY` is missing or the API fails, report that blocker. Do not edit `content/import`, bump `SEED_VERSION`, or commit Desk as a fallback. `SEED_VERSION` is only for schema migrations an existing database must run on boot. A documentation-only Desk commit must not be used to publish content.
+
+Each API credential belongs to one help center. An Orderflow key must not be used to change ProStylist, Print Manager, Sunday Maker, Ecloras, or Financial Fern Help.
+
+**VERIFIED Help URLs:** Orderflow `https://desk.orstrax.io/orderflow`; Desk product `https://desk.orstrax.io/help`; Print Manager `https://desk.orstrax.io/print-manager`; ProStylist `https://desk.orstrax.io/prostylist`.
 
 ---
 

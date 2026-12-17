@@ -16,6 +16,28 @@ Highest-risk rules:
 - Product lockup is `[hosted X] + [product name]`. Do not typeset the X or put “Orstrax” beside it.
 - New cross-product conventions MUST be written into `ORSTRAX_ENGINEERING_AND_PRODUCT_STANDARDS.md`, not only into consumer apps.
 
+
+## Desk documentation
+
+Orstrax Desk is the content system for Help articles and changelogs. Routine documentation updates must use its API. Never edit, commit, or deploy the Orstrax Desk repository solely to update help articles, changelogs, release notes, or other managed content.
+
+Use `DESK_API_KEY` for this product's help center only, from the Desk repo:
+
+```
+npm run desk:content -- whoami
+npm run desk:content -- articles search "topic"
+npm run desk:content -- articles upsert --slug article-slug --title "Title" --category category-slug --html-file ./article.html --publish
+npm run desk:content -- changelog upsert --title "Release title" --summary "Summary" --item "Change::What changed"
+```
+
+1. Search for existing documentation before creating an article.
+2. Update documentation through the API.
+3. Verify `whoami` is the correct tenant and the command succeeded.
+4. Report which documentation was updated.
+5. Do not trigger a Desk deployment.
+
+If API access is unavailable, report the blocker. Do not silently edit `orstrax-desk` content files, bump `SEED_VERSION`, or commit that repository.
+
 ## Project addendum
 
 ```
