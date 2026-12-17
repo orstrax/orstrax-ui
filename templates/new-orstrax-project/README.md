@@ -9,6 +9,7 @@ Fill this in from **verified** configuration. Do not guess. See `ORSTRAX_ENGINEE
 - Production URL:
 - Help Center:
 - Support email:
+- Desk API: `DESK_API_KEY` in gitignored `.env.local` (publisher, this help center only). Confirm with `npm run desk:content -- whoami` from the Desk repo. Do not commit the key.
 
 ## Checklist
 

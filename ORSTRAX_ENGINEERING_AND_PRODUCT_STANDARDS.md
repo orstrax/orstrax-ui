@@ -163,7 +163,13 @@ MUST NOT turn Desk into an SEO article farm. MUST NOT turn Resources into produc
 6. Product Hub Resource update?
 7. Product page or App Store copy?
 
-**STANDARD:** Orstrax Desk is the content system for Help articles and changelogs. Routine documentation updates MUST use the Desk API (`npm run desk:content` in the Desk repo, with `DESK_API_KEY` for that product's help center). MUST NOT edit, commit, or deploy the Orstrax Desk repository solely to update help articles, changelogs, release notes, or other managed content.
+**STANDARD:** Orstrax Desk is the content system for Help articles and changelogs. Routine documentation updates MUST use the Desk API. From the application repository, with `DESK_API_KEY` in that repo's gitignored `.env.local`:
+
+```
+npm --prefix ../orstrax-desk run desk:content -- whoami
+```
+
+The command reads the key from the application directory. It must return that application's help center. MUST NOT edit, commit, or deploy the Orstrax Desk repository solely to update help articles, changelogs, release notes, or other managed content.
 
 Agents MUST:
 
@@ -349,10 +355,15 @@ Copy `templates/new-orstrax-project/` from this repository.
 
 ### Documentation
 
-- [ ] Desk tenant / Help strategy?
+- [ ] Desk help center created for this application?
+- [ ] Tenant-scoped publisher credential provisioned (Help and changelog only, this help center only)?
+- [ ] `DESK_API_KEY` set in the gitignored local env (`.env.local`), never committed, never sent to the browser?
+- [ ] `npm run desk:content -- whoami` in the Desk repo returns this application's help center?
+- [ ] A read-only `articles search` succeeds?
 - [ ] Help link is a production Desk URL?
 - [ ] Resources impact considered?
 - [ ] Support email set?
+- [ ] Documentation updates use the Desk API and do not require a Desk deployment?
 
 ### Public content
 
